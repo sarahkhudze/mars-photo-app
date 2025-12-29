@@ -13,25 +13,26 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+
 package com.example.marsphotos.data
 
-import com.example.marsphotos.model.MarsPhoto
+import com.example.marsphotos.network.MarsPhoto  // ✅ Correct import: from 'network', not 'model'
 import com.example.marsphotos.network.MarsApiService
 
 /**
- * Repository that fetch mars photos list from marsApi.
+ * Repository that fetches Mars photos list from Mars API.
  */
 interface MarsPhotosRepository {
-    /** Fetches list of MarsPhoto from marsApi */
-    suspend fun getMarsPhotos(): List<MarsPhoto>
+    /** Fetches list of MarsPhoto objects (parsed from JSON) */
+    suspend fun getMarsPhotos(): List<MarsPhoto>  // ✅ Returns parsed objects, not String
 }
 
 /**
- * Network Implementation of Repository that fetch mars photos list from marsApi.
+ * Network Implementation of Repository.
  */
 class NetworkMarsPhotosRepository(
     private val marsApiService: MarsApiService
 ) : MarsPhotosRepository {
-    /** Fetches list of MarsPhoto from marsApi*/
-    override suspend fun getMarsPhotos(): List<MarsPhoto> = marsApiService.getPhotos()
+    override suspend fun getMarsPhotos(): List<MarsPhoto> =
+        marsApiService.getPhotos()  // ✅ Matches MarsApiService return type
 }
